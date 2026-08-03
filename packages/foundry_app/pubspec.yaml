@@ -1,0 +1,12 @@
+name: foundry_app
+description: Main application for Loop Foundry
+version: 0.1.0
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+
+dependencies:
+  foundry_sim:
+    path: ../foundry_sim
+  foundry_render:
+    path: ../foundry_render

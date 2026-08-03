@@ -1,0 +1,10 @@
+name: foundry_render
+description: Rendering layer for Loop Foundry (placeholder)
+version: 0.1.0
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+
+dependencies:
+  foundry_sim:
+    path: ../foundry_sim
