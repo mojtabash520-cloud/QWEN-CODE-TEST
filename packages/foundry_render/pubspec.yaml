@@ -1,10 +1,17 @@
 name: foundry_render
-description: Rendering layer for Loop Foundry (placeholder)
+description: Flame rendering engine for Loop Foundry
 version: 0.1.0
 
 environment:
   sdk: '>=3.0.0 <4.0.0'
 
 dependencies:
+  flutter:
+    sdk: flutter
+  flame: ^1.18.0
   foundry_sim:
     path: ../foundry_sim
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
