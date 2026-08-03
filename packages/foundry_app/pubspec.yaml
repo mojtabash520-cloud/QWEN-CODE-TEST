@@ -6,7 +6,14 @@ environment:
   sdk: '>=3.0.0 <4.0.0'
 
 dependencies:
+  flutter:
+    sdk: flutter
+  flame: ^1.18.0
   foundry_sim:
     path: ../foundry_sim
   foundry_render:
     path: ../foundry_render
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
