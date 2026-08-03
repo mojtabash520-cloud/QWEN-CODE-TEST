@@ -1,0 +1,153 @@
+{
+  "version": 1,
+  "orders": [
+    {
+      "id": "order_001",
+      "target_shape": "circle",
+      "target_color": "red",
+      "quantity": 20,
+      "efficiency_threshold": 1.0,
+      "time_limit_seconds": null,
+      "reward_coins": 50,
+      "difficulty": 1,
+      "unlocks_next": ["order_002"]
+    },
+    {
+      "id": "order_002",
+      "target_shape": "circle",
+      "target_color": "blue",
+      "quantity": 30,
+      "efficiency_threshold": 1.0,
+      "time_limit_seconds": null,
+      "reward_coins": 75,
+      "difficulty": 1,
+      "unlocks_next": ["order_003", "order_004"]
+    },
+    {
+      "id": "order_003",
+      "target_shape": "square",
+      "target_color": "red",
+      "quantity": 25,
+      "efficiency_threshold": 0.95,
+      "time_limit_seconds": null,
+      "reward_coins": 80,
+      "difficulty": 2,
+      "unlocks_next": ["order_005"]
+    },
+    {
+      "id": "order_004",
+      "target_shape": "circle",
+      "target_color": "green",
+      "quantity": 40,
+      "efficiency_threshold": 1.0,
+      "time_limit_seconds": 300,
+      "reward_coins": 100,
+      "difficulty": 2,
+      "unlocks_next": ["order_006"]
+    },
+    {
+      "id": "order_005",
+      "target_shape": "square",
+      "target_color": "blue",
+      "quantity": 50,
+      "efficiency_threshold": 0.90,
+      "time_limit_seconds": null,
+      "reward_coins": 120,
+      "difficulty": 3,
+      "unlocks_next": ["order_007", "order_008"]
+    },
+    {
+      "id": "order_006",
+      "target_shape": "triangle",
+      "target_color": "yellow",
+      "quantity": 30,
+      "efficiency_threshold": 0.95,
+      "time_limit_seconds": null,
+      "reward_coins": 110,
+      "difficulty": 3,
+      "unlocks_next": ["order_009"]
+    },
+    {
+      "id": "order_007",
+      "target_shape": "hexagon",
+      "target_color": "purple",
+      "quantity": 40,
+      "efficiency_threshold": 0.90,
+      "time_limit_seconds": 400,
+      "reward_coins": 150,
+      "difficulty": 4,
+      "unlocks_next": ["order_010"]
+    },
+    {
+      "id": "order_008",
+      "target_shape": "circle",
+      "target_color": "orange",
+      "quantity": 60,
+      "efficiency_threshold": 0.85,
+      "time_limit_seconds": null,
+      "reward_coins": 140,
+      "difficulty": 4,
+      "unlocks_next": ["order_011"]
+    },
+    {
+      "id": "order_009",
+      "target_shape": "square",
+      "target_color": "cyan",
+      "quantity": 70,
+      "efficiency_threshold": 0.90,
+      "time_limit_seconds": 500,
+      "reward_coins": 160,
+      "difficulty": 5,
+      "unlocks_next": ["order_012"]
+    },
+    {
+      "id": "order_010",
+      "target_shape": "triangle",
+      "target_color": "magenta",
+      "quantity": 50,
+      "efficiency_threshold": 0.95,
+      "time_limit_seconds": null,
+      "reward_coins": 170,
+      "difficulty": 5,
+      "unlocks_next": ["order_013", "order_014"]
+    }
+  ],
+  "procedural_templates": [
+    {
+      "shape_pool": ["circle", "square", "triangle"],
+      "color_pool": ["red", "blue", "green"],
+      "quantity_base": 20,
+      "quantity_growth": 1.5,
+      "efficiency_base": 1.0,
+      "efficiency_decay": 0.02,
+      "time_limit_chance": 0.3,
+      "time_limit_base": 180,
+      "reward_base": 50,
+      "reward_growth": 1.8
+    },
+    {
+      "shape_pool": ["hexagon", "pentagon", "octagon"],
+      "color_pool": ["purple", "orange", "cyan", "magenta"],
+      "quantity_base": 40,
+      "quantity_growth": 1.4,
+      "efficiency_base": 0.95,
+      "efficiency_decay": 0.01,
+      "time_limit_chance": 0.5,
+      "time_limit_base": 300,
+      "reward_base": 120,
+      "reward_growth": 1.6
+    },
+    {
+      "shape_pool": ["circle", "square", "triangle", "hexagon"],
+      "color_pool": ["red", "blue", "green", "yellow", "purple"],
+      "quantity_base": 80,
+      "quantity_growth": 1.3,
+      "efficiency_base": 0.90,
+      "efficiency_decay": 0.005,
+      "time_limit_chance": 0.7,
+      "time_limit_base": 400,
+      "reward_base": 200,
+      "reward_growth": 1.5
+    }
+  ]
+}
