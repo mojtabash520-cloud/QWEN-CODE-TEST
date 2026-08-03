@@ -147,7 +147,7 @@ class Blueprint {
     // Description length + description
     final descBytes = utf8.encode(description);
     buffer.add((descBytes.length >> 8) & 0xFF);
-    buffer.add(descBytes & 0xFF);
+    buffer.add(descBytes.length & 0xFF);
     buffer.addAll(descBytes);
 
     // Machine count
