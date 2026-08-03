@@ -1,27 +1,42 @@
 ```
 # Flutter/Dart specific ignores
-.dart_tool/
-.packages
-.pub/
-build/
+**/lib/**
 *.g.dart
 *.freezed.dart
+*.gen.dart
+*.config.dart
+*.pb.dart
+*.pbenum.dart
+*.pbgrpc.dart
+
+# Build outputs
+**/build/
+**/ios/Flutter/App.framework
+**/ios/Flutter/flutter_assets
+**/android/app/src/main/res/drawable*/
+**/android/app/src/main/res/mipmap*/
 
 # Dependencies
-node_modules/
+**/pubspec.lock
+**/.dart_tool/
+**/.packages
 
 # Logs and temp files
 *.log
 *.tmp
+*.swp
 
 # Environment variables
 .env
 .env.local
 *.env.*
 
-# Editors
+# IDE files
 .vscode/
 .idea/
+*.iml
+*.ipr
+*.iws
 
 # OS generated files
 .DS_Store
