@@ -1,0 +1,9 @@
+name: foundry_sim
+description: Deterministic simulation engine for Loop Foundry factory automation game
+version: 0.1.0
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+
+dev_dependencies:
+  test: ^1.24.0
