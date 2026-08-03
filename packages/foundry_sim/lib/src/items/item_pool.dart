@@ -241,24 +241,19 @@ class ItemPool {
     
     // Serialize only active items
     for (final id in activeItems) {
-      buffer.add(typeIds[id]);
-      buffer.add(colorIds[id]);
+      buffer.addAll(_intToBytes(typeIds[id]));
+      buffer.addAll(_intToBytes(colorIds[id]));
       buffer.addAll(_intToBytes(xPositions[id]));
       buffer.addAll(_intToBytes(yPositions[id]));
       buffer.addAll(_intToBytes(targetX[id]));
       buffer.addAll(_intToBytes(targetY[id]));
       buffer.addAll(_intToBytes(moveProgress[id]));
-      buffer.add(sourceX[id] & 0xFF);
-      buffer.add((sourceX[id] >> 8) & 0xFF);
-      buffer.add(sourceY[id] & 0xFF);
-      buffer.add((sourceY[id] >> 8) & 0xFF);
-      buffer.add(destX[id] & 0xFF);
-      buffer.add((destX[id] >> 8) & 0xFF);
-      buffer.add(destY[id] & 0xFF);
-      buffer.add((destY[id] >> 8) & 0xFF);
+      buffer.addAll(_shortToBytes(sourceX[id]));
+      buffer.addAll(_shortToBytes(sourceY[id]));
+      buffer.addAll(_shortToBytes(destX[id]));
+      buffer.addAll(_shortToBytes(destY[id]));
       buffer.add(processingState[id]);
-      buffer.add(processingTimer[id] & 0xFF);
-      buffer.add((processingTimer[id] >> 8) & 0xFF);
+      buffer.addAll(_shortToBytes(processingTimer[id]));
     }
     
     return buffer;
@@ -278,12 +273,14 @@ class ItemPool {
     pool._nextFree = _bytesToInt(bytes.sublist(offset, offset + 4));
     offset += 4;
     
-    // Each item: 2 + 20 + 8 + 8 = 38 bytes
+    // Each item: 2 + 24 + 8 + 2 = 36 bytes (typeId and colorId now 4 bytes each)
     for (var i = 0; i < pool.itemCount; i++) {
-      if (offset + 38 > bytes.length) break;
+      if (offset + 36 > bytes.length) break;
       
-      final typeId = bytes[offset++];
-      final colorId = bytes[offset++];
+      final typeId = _bytesToInt(bytes.sublist(offset, offset + 4));
+      offset += 4;
+      final colorId = _bytesToInt(bytes.sublist(offset, offset + 4));
+      offset += 4;
       final xPos = _bytesToInt(bytes.sublist(offset, offset + 4));
       offset += 4;
       final yPos = _bytesToInt(bytes.sublist(offset, offset + 4));
@@ -294,16 +291,16 @@ class ItemPool {
       offset += 4;
       final mProg = _bytesToInt(bytes.sublist(offset, offset + 4));
       offset += 4;
-      final sX = bytes[offset] | (bytes[offset + 1] << 8);
+      final sX = _bytesToShort(bytes.sublist(offset, offset + 2));
       offset += 2;
-      final sY = bytes[offset] | (bytes[offset + 1] << 8);
+      final sY = _bytesToShort(bytes.sublist(offset, offset + 2));
       offset += 2;
-      final dX = bytes[offset] | (bytes[offset + 1] << 8);
+      final dX = _bytesToShort(bytes.sublist(offset, offset + 2));
       offset += 2;
-      final dY = bytes[offset] | (bytes[offset + 1] << 8);
+      final dY = _bytesToShort(bytes.sublist(offset, offset + 2));
       offset += 2;
       final pState = bytes[offset++];
-      final pTimer = bytes[offset] | (bytes[offset + 1] << 8);
+      final pTimer = _bytesToShort(bytes.sublist(offset, offset + 2));
       offset += 2;
       
       // Find a free slot
@@ -345,10 +342,21 @@ class ItemPool {
     ];
   }
 
+  static List<int> _shortToBytes(int value) {
+    return [
+      value & 0xFF,
+      (value >> 8) & 0xFF,
+    ];
+  }
+
   static int _bytesToInt(List<int> bytes) {
     return bytes[0] |
         (bytes[1] << 8) |
         (bytes[2] << 16) |
         (bytes[3] << 24);
+  }
+
+  static int _bytesToShort(List<int> bytes) {
+    return bytes[0] | (bytes[1] << 8);
   }
 }
