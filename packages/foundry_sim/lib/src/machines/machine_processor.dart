@@ -148,21 +148,26 @@ class MachineProcessor {
 
     // Move each item
     for (final itemId in items) {
-      if (!itemPool.isAtTarget(itemId)) {
-        itemPool.updateMovement(itemId, speed);
-      } else if (targetX != x || targetY != y) {
-        // Check if target has space
-        final itemsAtTarget = itemPool.getItemsAtPosition(targetX, targetY);
-        if (itemsAtTarget.length < SimConstants.maxItemsPerTile) {
-          final targetTile = grid.tryGetTile(targetX, targetY);
-          if (targetTile == null || 
-              targetTile.machineType == MachineType.empty ||
-              targetTile.machineType == MachineType.conveyor ||
-              targetTile.machineType == MachineType.delivery) {
-            itemPool.setTarget(itemId, targetX, targetY);
-            itemPool.updateMovement(itemId, speed);
+      // Check if item has reached its current target
+      if (itemPool.isAtTarget(itemId)) {
+        // Item is stationary - check if we should move it to next tile
+        if (targetX != x || targetY != y) {
+          // Check if target has space
+          final itemsAtTarget = itemPool.getItemsAtPosition(targetX, targetY);
+          if (itemsAtTarget.length < SimConstants.maxItemsPerTile) {
+            final targetTile = grid.tryGetTile(targetX, targetY);
+            if (targetTile == null || 
+                targetTile.machineType == MachineType.empty ||
+                targetTile.machineType == MachineType.conveyor ||
+                targetTile.machineType == MachineType.delivery) {
+              itemPool.setTarget(itemId, targetX, targetY);
+              itemPool.updateMovement(itemId, speed);
+            }
           }
         }
+      } else {
+        // Item is still moving
+        itemPool.updateMovement(itemId, speed);
       }
     }
   }
@@ -273,12 +278,18 @@ class MachineProcessor {
     for (final itemId in items) {
       final itemType = itemPool.getType(itemId);
       
-      // Accept finished products or combined items
+      // Accept any delivered item (raw materials, processed shapes, etc.)
+      // This allows the demo factory to work with just raw materials
       if (itemType == ItemType.finishedProduct ||
           itemType == ItemType.combinedItem ||
-          itemType == ItemType.paintedShape) {
+          itemType == ItemType.paintedShape ||
+          itemType == ItemType.cutShape ||
+          itemType == ItemType.rawMaterial) {
         itemPool.removeItem(itemId);
         events.itemsDelivered++;
+        tile.isActive = true;
+      } else {
+        tile.isActive = false;
       }
     }
   }
