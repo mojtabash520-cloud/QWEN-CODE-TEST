@@ -6,7 +6,7 @@
 library;
 
 import 'dart:typed_data';
-import 'types.dart';
+import '../core/types.dart';
 
 /// Compact item storage using parallel arrays.
 /// 
